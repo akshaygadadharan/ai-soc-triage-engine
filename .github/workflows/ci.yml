@@ -1,0 +1,31 @@
+name: Security & Test CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check
+        run: python -m py_compile audit_store.py ioc_enricher.py red_team_eval.py sanitizer.py test_triage_engine.py triage_engine.py webhook_server.py
+
+      - name: Run unit tests
+        run: python -m unittest -v test_triage_engine.py
+
+      - name: Run red-team prompt-injection benchmark
+        run: python red_team_eval.py
