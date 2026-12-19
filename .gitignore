@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & secrets
+.env
+
+# Local SQLite audit database
+*.db
+triage_audit.db
+
+# OS
+.DS_Store
+Thumbs.db
